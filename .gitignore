@@ -1,0 +1,8 @@
+# dependances et build
+node_modules
+.next
+out
+
+# fichiers du systeme
+.DS_Store
+*.log
