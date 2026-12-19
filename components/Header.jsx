@@ -1,4 +1,3 @@
-// bandeau du haut avec le pokeball, le titre et le nombre de Pokémon affichés
 export default function Header({ total, shown }) {
   const subtitle =
     shown === total
