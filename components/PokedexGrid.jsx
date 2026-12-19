@@ -5,20 +5,19 @@ import Header from "./Header.jsx";
 import PokemonCard from "./PokemonCard.jsx";
 import { DEFAULT_TYPE_COLOR, TYPE_COLORS } from "../lib/typeColors.js";
 
-// tout est fait cote navigateur : la liste est petite (151 entrees)
-// et ca evite un aller-retour serveur a chaque frappe
+
 export default function PokedexGrid({ pokemons }) {
   const [search, setSearch] = useState("");
   const [selectedType, setSelectedType] = useState(null);
 
-  // on ne propose que les types qui existent vraiment dans la liste
+ 
   const availableTypes = useMemo(() => {
     const types = new Set(pokemons.flatMap((p) => p.types));
     return [...types].sort();
   }, [pokemons]);
 
   const filtered = useMemo(() => {
-    // on accepte "#025" ou "25" pour chercher par numero
+ 
     const query = search.trim().toLowerCase().replace(/^#/, "");
     const queryNumber = /^\d+$/.test(query) ? Number(query) : null;
 
